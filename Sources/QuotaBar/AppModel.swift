@@ -32,6 +32,7 @@ final class AppModel: ObservableObject {
     private var failures = 0
     private var lastPruned = Date.distantPast
     private var hasStarted = false
+    private var requiresReauthentication = false
 
     init(makeClient: @escaping () -> CodexClient = { CodexAppServerClient() },
          history: UsageHistoryService? = nil, preferences: AppPreferences? = nil,
@@ -83,7 +84,7 @@ final class AppModel: ObservableObject {
     }
 
     func refresh() async {
-        guard !isDemoMode, !isRefreshing, phase != .loggingIn else { return }
+        guard !isDemoMode, !isRefreshing, phase != .loggingIn, !requiresReauthentication else { return }
         let id = UUID()
         operationID = id
         isRefreshing = true
@@ -143,6 +144,7 @@ final class AppModel: ObservableObject {
 
     func beginLogin() async {
         guard !isRefreshing, phase != .loggingIn else { return }
+        requiresReauthentication = false
         isDemoMode = false
         snapshot = nil
         lastUpdated = nil
@@ -275,6 +277,7 @@ final class AppModel: ObservableObject {
                 phase = .needsLogin
             }
         case "account/updated":
+            requiresReauthentication = false
             accountRevision += 1
             snapshot = nil
             lastUpdated = nil
@@ -301,6 +304,15 @@ final class AppModel: ObservableObject {
     private func present(_ error: Error) {
         disconnect()
         errorMessage = error.localizedDescription
+        if case CodexClientError.signInRequired = error {
+            requiresReauthentication = true
+            account = .signedOut
+            snapshot = nil
+            lastUpdated = nil
+            phase = .needsLogin
+            retryAt = .distantFuture
+            return
+        }
         phase = snapshot == nil ? .failed : .ready
         failures += 1
         let rateLimited: Bool

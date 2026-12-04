@@ -435,6 +435,13 @@ private struct LoginView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if let error = model.errorMessage {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .multilineTextAlignment(.center)
+            }
+
             if model.phase == .loggingIn {
                 ProgressView().controlSize(.small)
                 Button("取消登录") { model.cancelLogin() }

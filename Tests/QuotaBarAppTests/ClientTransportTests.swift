@@ -11,6 +11,7 @@ struct ClientTransportTests {
         let content = """
         #!/usr/bin/python3
         import sys, json, time
+        refreshed = False
         for line in sys.stdin:
             request = json.loads(line)
             if 'id' not in request: continue
@@ -19,7 +20,14 @@ struct ClientTransportTests {
                 continue
             if method != 'initialize' and '\(mode)' == 'exit': sys.exit(1)
             if method == 'initialize': result = {}
-            elif method == 'account/read': result = {'account': {'email': 'fake@example.invalid', 'planType': 'plus'}}
+            elif method == 'account/read':
+                refreshed = refreshed or request['params']['refreshToken']
+                result = {'account': {'email': 'fake@example.invalid', 'planType': 'plus'}}
+            elif method == 'account/rateLimits/read' and '\(mode)' in ['expired', 'revoked']:
+                if not refreshed or '\(mode)' == 'revoked':
+                    print(json.dumps({'id': request['id'], 'error': {'code': -32603, 'message': 'Failed to fetch rate limits: HTTP 401 Unauthorized'}}), flush=True)
+                    continue
+                result = {'rateLimits': {'limitId': 'codex', 'primary': {'usedPercent': 34, 'windowDurationMins': 300, 'resetsAt': 1785903010}}}
             else: result = {}
             print(json.dumps({'id': request['id'], 'result': result}), flush=True)
         """
@@ -32,6 +40,22 @@ struct ClientTransportTests {
         defer { client.stop(); try? FileManager.default.removeItem(at: folder) }
         try await client.start()
         #expect(try await client.readAccount().isAuthenticated)
+    }
+    @Test func expiredAccessTokenRefreshesAndRetriesUsage() async throws {
+        let (folder, client) = try helper("expired")
+        defer { client.stop(); try? FileManager.default.removeItem(at: folder) }
+        try await client.start()
+        let snapshot = try await client.readRateLimits()
+        #expect(snapshot.preferredBucket?.primary?.usedPercent == 34)
+    }
+    @Test func revokedSessionRequestsSignIn() async throws {
+        let (folder, client) = try helper("revoked")
+        defer { client.stop(); try? FileManager.default.removeItem(at: folder) }
+        try await client.start()
+        do {
+            _ = try await client.readRateLimits()
+            Issue.record("Expected a sign-in requirement")
+        } catch CodexClientError.signInRequired { }
     }
     @Test func timeoutReleasesRequestAndClientCanRestart() async throws {
         let (folder, client) = try helper("timeout")

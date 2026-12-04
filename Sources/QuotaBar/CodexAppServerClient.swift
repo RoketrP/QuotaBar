@@ -20,6 +20,7 @@ enum CodexClientError: LocalizedError {
     case serverStopped
     case timedOut
     case malformedResponse
+    case signInRequired
     case remote(String)
 
     var errorDescription: String? {
@@ -34,9 +35,20 @@ enum CodexClientError: LocalizedError {
             return "读取用量超时，正在尝试重新连接。"
         case .malformedResponse:
             return "Codex 返回了无法识别的数据。"
+        case .signInRequired:
+            return "ChatGPT 登录已失效，请重新登录后读取额度。"
         case let .remote(message):
             return message
         }
+    }
+
+    var rejectsCredentials: Bool {
+        guard case let .remote(message) = self else { return false }
+        let description = message.lowercased()
+        return ["http 401", "401 unauthorized", "401 (unauthorized)", "invalid_grant",
+                "refresh_token_expired", "refresh_token_reused", "refresh_token_invalidated",
+                "refresh token has expired", "refresh token was already used", "refresh token was revoked"]
+            .contains { description.contains($0) }
     }
 }
 
@@ -173,9 +185,13 @@ final class CodexAppServerClient: CodexClient {
     }
 
     func readAccount() async throws -> CodexAccount {
+        try await readAccount(refreshToken: false)
+    }
+
+    private func readAccount(refreshToken: Bool) async throws -> CodexAccount {
         let result = try await request(
             method: "account/read",
-            params: .object(["refreshToken": .bool(false)])
+            params: .object(["refreshToken": .bool(refreshToken)])
         )
 
         guard let root = result.objectValue else {
@@ -194,6 +210,22 @@ final class CodexAppServerClient: CodexClient {
     }
 
     func readRateLimits() async throws -> RateLimitSnapshot {
+        do {
+            return try await fetchRateLimits()
+        } catch let error as CodexClientError where error.rejectsCredentials {
+            // Managed ChatGPT credentials can outlive their access token.
+            do {
+                guard try await readAccount(refreshToken: true).isAuthenticated else {
+                    throw CodexClientError.signInRequired
+                }
+                return try await fetchRateLimits()
+            } catch let error as CodexClientError where error.rejectsCredentials {
+                throw CodexClientError.signInRequired
+            }
+        }
+    }
+
+    private func fetchRateLimits() async throws -> RateLimitSnapshot {
         let result = try await request(
             method: "account/rateLimits/read",
             params: .object([:])
@@ -456,6 +488,6 @@ enum AppVersion {
     static var current: String {
         Bundle.main.object(
             forInfoDictionaryKey: "CFBundleShortVersionString"
-        ) as? String ?? "1.4.0"
+        ) as? String ?? "1.4.1"
     }
 }

@@ -84,6 +84,21 @@ struct RecoveryTests {
         await model.refresh()
         #expect(!model.isStale)
     }
+    @Test func rejectedCredentialsOfferLoginInsteadOfReconnecting() async {
+        let (folder, _, history, preferences) = environment()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let client = StubClient()
+        client.beforeRead = { _ in client.error = CodexClientError.signInRequired }
+        let model = AppModel(makeClient: { client }, history: history, preferences: preferences,
+                             processUsage: { _ in }, resetAlerts: {})
+        await model.refresh()
+        #expect(model.phase == .needsLogin)
+        #expect(model.errorMessage == CodexClientError.signInRequired.errorDescription)
+        #expect(!model.account.isAuthenticated)
+        await model.activate()
+        #expect(client.reads == 1)
+        client.beforeRead = nil
+    }
     @Test func coalescesRefreshAndDiscardsLateRealDataAfterEnteringDemo() async {
         let (folder, _, history, preferences) = environment()
         defer { try? FileManager.default.removeItem(at: folder) }

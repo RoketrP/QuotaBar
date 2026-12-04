@@ -55,7 +55,7 @@ QuotaBar 是一款原生 macOS 菜单栏 Codex 用量监控工具。它每 60 �
 发布页同时提供 SHA-256 文件，可用下面的命令核对下载内容：
 
 ```bash
-shasum -a 256 -c QuotaBar-v1.4.0-macOS-arm64.zip.sha256
+shasum -a 256 -c QuotaBar-v1.4.1-macOS-arm64.zip.sha256
 ```
 
 ## 使用
