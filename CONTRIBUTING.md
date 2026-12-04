@@ -10,6 +10,8 @@
 
 ## 本地验证
 
+首次从 Xcode 构建前，运行 `scripts/vendor_sparkle.sh` 获取并校验项目所用的 Sparkle 发行包。
+
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
@@ -27,3 +29,9 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 - 说明行为变化和验证方式。
 - UI 变化请附 macOS 截图。
 - 新增第三方依赖时说明许可证和必要性。
+
+## 发布更新
+
+更新版本号和构建号，运行 `CONFIGURATION=release scripts/package_app.sh` 生成 ZIP 和 SHA-256 文件。用持有发布私钥的机器执行 `scripts/update_appcast.sh > dist/appcast.xml`。上传 ZIP 和 SHA-256 文件到对应 GitHub Release 后，将生成的 XML 保存为 `docs/appcast.xml` 并提交到主分支。已发布的 ZIP 必须与签名时的文件相同。
+
+发布私钥保存在本机的 `.signing/update-ed25519`，目录由 Git 忽略。维护者应将私钥备份到受保护的位置，保持它与应用内的 `SUPublicEDKey` 对应。

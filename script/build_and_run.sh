@@ -8,7 +8,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DERIVED_DATA="${TMPDIR%/}/quotabar-xcode-run"
 APP_BUNDLE="$DERIVED_DATA/Build/Products/Debug/$APP_NAME.app"
 
-pkill -x "$APP_NAME" >/dev/null 2>&1 || true
+"$ROOT_DIR/scripts/vendor_sparkle.sh"
+
 if [ -d "$DERIVED_DATA" ]; then
   find "$DERIVED_DATA" -depth -delete
 fi
@@ -26,6 +27,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
     build >/dev/null
 
 open_app() {
+  pkill -x "$APP_NAME" >/dev/null 2>&1 || true
   /usr/bin/open -n "$APP_BUNDLE"
 }
 

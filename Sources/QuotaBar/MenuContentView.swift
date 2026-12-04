@@ -14,7 +14,13 @@ struct MenuContentView: View {
             Divider()
 
             ScrollView {
-                monitorContent
+                VStack(spacing: 0) {
+                    monitorContent
+                    if model.phase != .ready, !model.isDemoMode {
+                        CodexTokenCard()
+                            .padding([.horizontal, .bottom], 16)
+                    }
+                }
             }.frame(maxHeight: 480)
 
             Divider()
@@ -180,6 +186,8 @@ private struct UsageDashboardView: View {
                     UsageWindowCard(window: window)
                 }
             }
+
+            if !model.isDemoMode { CodexTokenCard() }
 
             OfficialUpdatesCard(preferences: preferences, service: updates)
 

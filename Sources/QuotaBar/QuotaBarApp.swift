@@ -12,6 +12,7 @@ final class QuotaBarAppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        AppUpdater.start()
 
         let model = AppModel.shared
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>QuotaBar Updates</title>
+    <link>https://roketrp.github.io/QuotaBar/</link>
+    <description>Stable releases of QuotaBar for Apple silicon.</description>
+    <item>
+      <title>QuotaBar 1.4.0</title>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/RoketrP/QuotaBar/releases/tag/v1.4.0</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/RoketrP/QuotaBar/releases/download/v1.4.0/QuotaBar-v1.4.0-macOS-arm64.zip"
+                 length="84368102" type="application/zip" sparkle:edSignature="43YYn2pmEVETKaU4XEapekctyNjFn/0BE0uqwA3U7oSW+gTPVy3kP6QRCqd9MI+6ZHRwsoixRV5eYz0XeZjMCQ==" />
+    </item>
+  </channel>
+</rss>

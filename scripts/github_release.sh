@@ -10,13 +10,14 @@ checksum="$archive.sha256"
 cd "$project_root"
 
 gh auth status >/dev/null
-CONFIGURATION=release scripts/package_app.sh
 
 if gh release view "$tag" >/dev/null 2>&1; then
   echo "GitHub Release $tag already exists." >&2
   exit 1
 fi
 
+CONFIGURATION=release scripts/package_app.sh
+scripts/update_appcast.sh > dist/appcast.xml
 gh release create "$tag" \
   "$archive" \
   "$checksum" \
@@ -24,3 +25,4 @@ gh release create "$tag" \
   --notes-file CHANGELOG.md
 
 echo "https://github.com/RoketrP/QuotaBar/releases/tag/$tag"
+echo "Publish dist/appcast.xml as docs/appcast.xml on main to enable in-app updates."

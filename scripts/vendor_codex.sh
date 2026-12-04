@@ -7,7 +7,7 @@ if [ "$#" -ne 1 ]; then
 fi
 
 destination="$1"
-expected_version="${CODEX_VERSION:-0.136.0}"
+expected_version="${QUOTABAR_CODEX_VERSION:-0.136.0}"
 
 if [ -n "${CODEX_BINARY_PATH:-}" ] && [ -x "${CODEX_BINARY_PATH}" ]; then
   source_binary="${CODEX_BINARY_PATH}"

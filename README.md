@@ -10,13 +10,18 @@
 
 QuotaBar 是一款原生 macOS 菜单栏 Codex 用量监控工具。它每 60 秒自动刷新 Codex 剩余用量、5 小时与周额度窗口、重置时间，让你不用反复打开 Codex 或 ChatGPT 查看使用限制。永久免费、开源，不含广告与分析 SDK。
 
-[下载 v1.3.0](https://github.com/RoketrP/QuotaBar/releases/latest) · [使用帮助](https://roketrp.github.io/QuotaBar/) · [爱发电](https://afdian.com/a/codex_used) · [隐私政策](https://roketrp.github.io/QuotaBar/privacy.html) · [问题反馈](https://github.com/RoketrP/QuotaBar/issues)
+[下载最新版](https://github.com/RoketrP/QuotaBar/releases/latest) · [使用帮助](https://roketrp.github.io/QuotaBar/) · [爱发电](https://afdian.com/a/codex_used) · [隐私政策](https://roketrp.github.io/QuotaBar/privacy.html) · [问题反馈](https://github.com/RoketrP/QuotaBar/issues)
 
 | 详细用量面板 | 可选悬浮 HUD |
 | --- | --- |
 | ![QuotaBar 详细用量面板](docs/assets/quotabar-dashboard.png) | ![QuotaBar v1.1 悬浮 HUD](docs/assets/quotabar-hud-v1.1.png) |
 
-## 1.3.0 新功能
+## 1.4.0 新功能
+
+- 授权本机 Codex 日志目录后，详情面板显示最近 30 秒的平均输出速度，以及累计输入、输出和总 token 数。
+- 在「设置 → 关于」里检查并安装后续更新。旧版本升级到 1.4.0 时需下载一次新版。
+
+## 1.3.0
 
 - 连接可靠性：20 秒请求超时、异常后 5/10/20/40/60 秒重试（429 限流等待 5 分钟）、唤醒后刷新，并标记失败或超过 3 分钟未更新的旧快照。
 - 菜单栏额度：可选主额度、5 小时、周额度或剩余最低的窗口，百分比旁标明窗口类型。指定窗口不存在时显示 `--%`。
@@ -40,16 +45,17 @@ QuotaBar 是一款原生 macOS 菜单栏 Codex 用量监控工具。它每 60 �
 
 ## 下载与安装
 
-1. 从 [Releases](https://github.com/RoketrP/QuotaBar/releases/latest) 下载 `QuotaBar-v1.3.0-macOS-arm64.zip`。
+1. 从 [Releases](https://github.com/RoketrP/QuotaBar/releases/latest) 下载 Apple 芯片 Mac 的 ZIP 安装包。
 2. 解压后把 `QuotaBar.app` 拖入“应用程序”文件夹。
 3. 首次启动时按住 Control 点击 App，选择“打开”，再在系统提示中确认“打开”。
+4. 从 1.4.0 开始，在「设置 → 关于 → 检查更新…」即可完成后续更新。
 
 当前版本支持 macOS 14 或更高版本，以及 Apple 芯片 Mac。由于本项目没有 Apple Developer Program 证书，GitHub 下载版采用临时签名且未经过 Apple 公证；这是首次打开需要额外确认的原因。
 
 发布页同时提供 SHA-256 文件，可用下面的命令核对下载内容：
 
 ```bash
-shasum -a 256 -c QuotaBar-v1.3.0-macOS-arm64.zip.sha256
+shasum -a 256 -c QuotaBar-v1.4.0-macOS-arm64.zip.sha256
 ```
 
 ## 使用
@@ -60,8 +66,11 @@ shasum -a 256 -c QuotaBar-v1.3.0-macOS-arm64.zip.sha256
 4. 在右键菜单或设置中开启悬浮 HUD，也可以按 `⌥⌘Q` 快速显示或隐藏。
 5. 如需低额度提醒，在“设置 → 额度提醒”中主动启用系统通知。
 6. 如需官方动态，在详情卡片或“设置 → AI 动态”中主动启用。
+7. 如需 Codex token 统计，在详情卡片或“设置 → Codex Token 统计”中选择 Codex 数据目录（通常为 `~/.codex`）。
 
 QuotaBar 使用 Codex 官方 App Server 读取当前账户授权的额度，不读取浏览器 Cookie，也不要求用户向开发者提供密码或令牌。
+
+详情面板每 2 秒读取新增的本地 Codex Desktop 与 CLI 用量记录。累计值涵盖所选目录下可读的会话与归档日志，压缩日志需要本机安装 Zstandard（`brew install zstd`）。“近 30 秒输出”显示这段时间内记录的平均输出 token 数每秒，数值随 Codex 写入用量更新。统计范围为本机日志，未覆盖 ChatGPT 网页或 App 的普通对话、其他设备和账户账单。
 
 ## 常见问题
 
@@ -91,7 +100,7 @@ QuotaBar 的发布包内嵌了固定版本的官方 Codex CLI，用于在本机�
 
 ## English Overview
 
-QuotaBar is a native SwiftUI menu bar app for monitoring Codex usage limits on macOS. Version 1.3 adds automatic connection recovery, explicit stale-data indicators, selectable menu bar quota windows, and opt-in local history with charts and CSV export. QuotaBar is free, MIT-licensed, local-first, and contains no ads or analytics SDKs.
+QuotaBar is a native SwiftUI menu bar app for monitoring Codex usage limits on macOS. Version 1.4 adds local Codex token totals and a rolling 30-second output rate. QuotaBar is free, MIT-licensed, local-first, and contains no ads or analytics SDKs.
 
 Download the latest Apple Silicon build from [GitHub Releases](https://github.com/RoketrP/QuotaBar/releases/latest). QuotaBar supports macOS 14 or later and does not require an OpenAI API key.
 
@@ -121,6 +130,7 @@ App 内也可通过“设置 → 查看赞助方式”打开爱发电、微信�
 - 默认仅在内存保存额度快照；主动启用历史后，在本机保存最近 30 天的时间、额度窗口、剩余比例与重置时间
 - 为避免混合账户历史，在本机偏好保存邮箱的 SHA-256 指纹；不导出该指纹，退出或切换账户时清空历史
 - 关闭历史记录会保留已有采样；可在“历史”窗口清空或导出
+- Codex token 统计须授权日志目录，授权可在设置中移除。QuotaBar 在本机内存汇总用量字段，持久保存目录的只读授权。
 - 设置保存在 macOS 本地偏好中
 - AI 动态默认关闭；启用后每天最多自动访问一次官方 RSS，手动刷新除外；只在本机缓存公开标题、摘要和链接
 - 爱发电仅在用户点击后由浏览器打开；收款码是静态图片，App 不会自动发起付款或接收支付结果

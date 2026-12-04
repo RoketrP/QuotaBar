@@ -15,11 +15,11 @@ settings:
     ARCHS: arm64
     CLANG_ENABLE_MODULES: YES
     CODE_SIGN_STYLE: Automatic
-    CURRENT_PROJECT_VERSION: 4
+    CURRENT_PROJECT_VERSION: 5
     DEVELOPMENT_LANGUAGE: zh-Hans
     ENABLE_HARDENED_RUNTIME: YES
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: 1.3.0
+    MARKETING_VERSION: 1.4.0
     SWIFT_VERSION: 5.0
 
 targets:
@@ -48,6 +48,9 @@ targets:
     dependencies:
       - target: QuotaBarCore
         embed: true
+      - framework: .build/Sparkle-2.10.1/Sparkle.framework
+        embed: true
+        codeSign: true
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -57,15 +60,17 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.roketr.quotabar
         PRODUCT_NAME: QuotaBar
     postBuildScripts:
-      - name: Embed Codex App Server
+      - name: Prepare bundled components
         basedOnDependencyAnalysis: false
         script: |
           set -euo pipefail
           DESTINATION="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Helpers/codex"
           "${SRCROOT}/scripts/vendor_codex.sh" "${DESTINATION}"
+          LEGAL="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Legal"
+          mkdir -p "${LEGAL}"
+          cp "${SRCROOT}/.build/Sparkle-2.10.1/LICENSE" "${LEGAL}/Sparkle-LICENSE.txt"
           IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
-          if [ "${CODE_SIGNING_ALLOWED:-YES}" = "NO" ]; then
-            # Unsigned Debug builds do not have a parent sandbox to inherit.
+          if [ "${CODE_SIGNING_ALLOWED:-YES}" = "NO" ] || [ "${IDENTITY}" = "-" ]; then
             /usr/bin/codesign --force --sign - "${DESTINATION}"
           else
             /usr/bin/codesign --force --sign "${IDENTITY}" \

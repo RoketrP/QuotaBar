@@ -79,6 +79,8 @@ struct SettingsView: View {
                 Button("查看趋势、导出或清空…") { UsageHistoryWindowController.shared.show() }
             }
 
+            CodexTokenSettings()
+
             Section("快捷操作") {
                 Toggle("启用全局快捷键", isOn: $preferences.globalHotKeyEnabled)
 
@@ -201,9 +203,9 @@ struct SettingsView: View {
 
                 HStack {
                     Button {
-                        openURL("https://github.com/RoketrP/QuotaBar/releases/latest")
+                        AppUpdater.checkForUpdates()
                     } label: {
-                        Label("检查新版本", systemImage: "arrow.up.right.square")
+                        Label("检查更新…", systemImage: "arrow.triangle.2.circlepath")
                     }
 
                     Button {

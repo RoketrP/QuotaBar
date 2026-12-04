@@ -11,10 +11,12 @@
 		02CF851EAB0F2698224C2F07 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BC314599411E2714945DF1 /* SettingsView.swift */; };
 		07F9853491F1865895F39F54 /* CodexAppServerClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5856E5762E4499E0E050427C /* CodexAppServerClient.swift */; };
 		0AC4F607AAC376DCBCE7F5C4 /* UsageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F225DC303CC1F63770E9850 /* UsageHistory.swift */; };
+		0CAA6B98D180F765A08EC3D0 /* CodexTokenUsageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0036298700A44D492F747562 /* CodexTokenUsageTests.swift */; };
 		108BD422317D69E4766A2634 /* Apache-2.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = EC8F637514C7B381A8BC5CEF /* Apache-2.0.txt */; };
 		111C4AB6364BB6B619B0A5C5 /* QuotaBarCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E40E7FDEA7F28E44A92A39ED /* QuotaBarCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		175BB74DB8FA3D5786CFB5F3 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 6E92339C0EA4B844E2436219 /* THIRD_PARTY_NOTICES.md */; };
 		25F7BE1F8B640E6A0F37B88A /* UsageAlertEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32DA5F3D6BC355164BCB488 /* UsageAlertEvaluator.swift */; };
+		31B3005BFA678DFEAD2F6273 /* CodexTokenUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFB1D72D9CFB48DA6CFFC0AE /* CodexTokenUsage.swift */; };
 		350C50AF8AE408BA69C236F3 /* UsageHistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE11FF1B1133B3C84EF3910 /* UsageHistoryService.swift */; };
 		3CC15BA288D31ECD55C792C7 /* QuotaBarCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E40E7FDEA7F28E44A92A39ED /* QuotaBarCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		3DC9F428F4026092684DC0B3 /* QuotaBarCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E40E7FDEA7F28E44A92A39ED /* QuotaBarCore.framework */; };
@@ -32,9 +34,11 @@
 		98C91B07E2D950276074CCE7 /* RateLimitModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9D313E4D9F930A6335A4F02 /* RateLimitModels.swift */; };
 		98F7E845AAC2EE462874977F /* RateLimitParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8CB7CD99373D6B76022421 /* RateLimitParserTests.swift */; };
 		9E1803870308D04499FF92AB /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AED7CEB720D1697125C7473 /* MenuContentView.swift */; };
+		A0D0D371F192FD493C1CE1A8 /* Sparkle.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 585DAF5DC69980C5A42AC770 /* Sparkle.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A2DC3E7EA20146E0544F3EC6 /* OfficialUpdatesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559288477F88DD0ACF3FDA32 /* OfficialUpdatesService.swift */; };
 		A51A25EB1ACA20A4078BD38B /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E5BD02DB54730B5F50BDC /* AppPreferences.swift */; };
 		A6E0DAA45CCB685F59509EBC /* GlobalHotKeyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BA83DF84A3EBDF3E70FBBB /* GlobalHotKeyController.swift */; };
+		AFB5F39F2255C2419A3E7584 /* CodexTokenMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F5A2C2075F06DD5914EB4CF /* CodexTokenMonitor.swift */; };
 		AFECBEA47191F76713D3463E /* OfficialUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B69A5211064A3D03EE35BE /* OfficialUpdates.swift */; };
 		B71449D4A684EC7E7A4A05BC /* QuotaBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E1D5EDC94FB144E202BD8B /* QuotaBarApp.swift */; };
 		BE496B74C9C7B8FA2A850451 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2DA87046962E2ED3059F65 /* JSONValue.swift */; };
@@ -43,6 +47,8 @@
 		DF0275B8F8AFB28D56DCA4E9 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A16DF36D8EE336467554FA9 /* StatusItemController.swift */; };
 		E020D2FCC47579335DA8E842 /* sponsor-wechat.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B5002651F0421AE197346C29 /* sponsor-wechat.jpg */; };
 		E269CCA09F6DF745F47D95FC /* FloatingHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6675F3A661BC44BFC91E87E /* FloatingHUDView.swift */; };
+		EB08C1A499950F3738343A8F /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 585DAF5DC69980C5A42AC770 /* Sparkle.framework */; };
+		EC231B1AAC78048339E26CBA /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA7FAD257AE4D6AFCF2643B /* AppUpdater.swift */; };
 		EFC3D0FCED3D01D210993878 /* QuotaBarPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70974C0A278EAF21970C923B /* QuotaBarPreferences.swift */; };
 /* End PBXBuildFile section */
 
@@ -71,6 +77,7 @@
 			dstSubfolderSpec = 10;
 			files = (
 				3CC15BA288D31ECD55C792C7 /* QuotaBarCore.framework in Embed Frameworks */,
+				A0D0D371F192FD493C1CE1A8 /* Sparkle.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -89,6 +96,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0036298700A44D492F747562 /* CodexTokenUsageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexTokenUsageTests.swift; sourceTree = "<group>"; };
 		0491187D32E41A7DF22BD198 /* QuotaBar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuotaBar.entitlements; sourceTree = "<group>"; };
 		088C91BC0BD55ACFA56B90A7 /* UsageHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageHistoryTests.swift; sourceTree = "<group>"; };
 		0F225DC303CC1F63770E9850 /* UsageHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageHistory.swift; sourceTree = "<group>"; };
@@ -103,7 +111,9 @@
 		4DE11FF1B1133B3C84EF3910 /* UsageHistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageHistoryService.swift; sourceTree = "<group>"; };
 		559288477F88DD0ACF3FDA32 /* OfficialUpdatesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficialUpdatesService.swift; sourceTree = "<group>"; };
 		5856E5762E4499E0E050427C /* CodexAppServerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexAppServerClient.swift; sourceTree = "<group>"; };
+		585DAF5DC69980C5A42AC770 /* Sparkle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Sparkle.framework; path = ".build/Sparkle-2.10.1/Sparkle.framework"; sourceTree = "<group>"; };
 		5E1E5BD02DB54730B5F50BDC /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		5F5A2C2075F06DD5914EB4CF /* CodexTokenMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexTokenMonitor.swift; sourceTree = "<group>"; };
 		660496A957F93A8030C224C1 /* UsageAlertEvaluatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageAlertEvaluatorTests.swift; sourceTree = "<group>"; };
 		68E1A8AF26E1E383E8431A67 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		6AED7CEB720D1697125C7473 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
@@ -114,6 +124,7 @@
 		76E1D5EDC94FB144E202BD8B /* QuotaBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaBarApp.swift; sourceTree = "<group>"; };
 		77DDE3E1B387B45E990500E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7A16DF36D8EE336467554FA9 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		7CA7FAD257AE4D6AFCF2643B /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
 		82D69FB7B0773E626AF89CDA /* UsageHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageHistoryView.swift; sourceTree = "<group>"; };
 		8ECC877B4D0DB2557ED48704 /* Helper.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Helper.entitlements; sourceTree = "<group>"; };
 		AE2DA87046962E2ED3059F65 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
@@ -122,6 +133,7 @@
 		B4BC314599411E2714945DF1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B5002651F0421AE197346C29 /* sponsor-wechat.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sponsor-wechat.jpg"; sourceTree = "<group>"; };
 		D34BD50E281422DF217EFF94 /* QuotaBarPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaBarPreferencesTests.swift; sourceTree = "<group>"; };
+		DFB1D72D9CFB48DA6CFFC0AE /* CodexTokenUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexTokenUsage.swift; sourceTree = "<group>"; };
 		E0ED25351825E3ED779CA09E /* QuotaBarCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QuotaBarCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E40E7FDEA7F28E44A92A39ED /* QuotaBarCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = QuotaBarCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6675F3A661BC44BFC91E87E /* FloatingHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingHUDView.swift; sourceTree = "<group>"; };
@@ -144,6 +156,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3DC9F428F4026092684DC0B3 /* QuotaBarCore.framework in Frameworks */,
+				EB08C1A499950F3738343A8F /* Sparkle.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -162,6 +175,7 @@
 		39F8D35291BFD2E9FA254458 /* QuotaBarCoreTests */ = {
 			isa = PBXGroup;
 			children = (
+				0036298700A44D492F747562 /* CodexTokenUsageTests.swift */,
 				2B2E5233807F484D80399865 /* OfficialUpdatesTests.swift */,
 				D34BD50E281422DF217EFF94 /* QuotaBarPreferencesTests.swift */,
 				1F8CB7CD99373D6B76022421 /* RateLimitParserTests.swift */,
@@ -195,6 +209,7 @@
 		9270C760F3B4B0D3EAA88776 /* QuotaBarCore */ = {
 			isa = PBXGroup;
 			children = (
+				DFB1D72D9CFB48DA6CFFC0AE /* CodexTokenUsage.swift */,
 				AE2DA87046962E2ED3059F65 /* JSONValue.swift */,
 				14B69A5211064A3D03EE35BE /* OfficialUpdates.swift */,
 				70974C0A278EAF21970C923B /* QuotaBarPreferences.swift */,
@@ -226,8 +241,17 @@
 				9270C760F3B4B0D3EAA88776 /* QuotaBarCore */,
 				39F8D35291BFD2E9FA254458 /* QuotaBarCoreTests */,
 				95733517431B0CA7FA4CE165 /* Resources */,
+				C44D7060799061FD1E8AD2F9 /* Frameworks */,
 				86EEC0ABD1A556BC49FD78F7 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		C44D7060799061FD1E8AD2F9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				585DAF5DC69980C5A42AC770 /* Sparkle.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		D1A1CDC32AB36D678995AC94 /* Sponsors */ = {
@@ -244,8 +268,10 @@
 			children = (
 				68E1A8AF26E1E383E8431A67 /* AppModel.swift */,
 				5E1E5BD02DB54730B5F50BDC /* AppPreferences.swift */,
+				7CA7FAD257AE4D6AFCF2643B /* AppUpdater.swift */,
 				711828BF145D623122904C5D /* AuxiliaryWindowControllers.swift */,
 				5856E5762E4499E0E050427C /* CodexAppServerClient.swift */,
+				5F5A2C2075F06DD5914EB4CF /* CodexTokenMonitor.swift */,
 				E6675F3A661BC44BFC91E87E /* FloatingHUDView.swift */,
 				11230882B92AC6FB692C4410 /* FloatingPanelController.swift */,
 				31BA83DF84A3EBDF3E70FBBB /* GlobalHotKeyController.swift */,
@@ -311,7 +337,7 @@
 				ABE9E2866FCE50FB15F87547 /* Resources */,
 				B26D9C1D1535CE40159B4140 /* Frameworks */,
 				F4C6FA207F677EAF67116A79 /* Embed Frameworks */,
-				8DCB86EB47CBB624B2093A5F /* Embed Codex App Server */,
+				00349603E847CB9097012DFD /* Prepare bundled components */,
 			);
 			buildRules = (
 			);
@@ -383,7 +409,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		8DCB86EB47CBB624B2093A5F /* Embed Codex App Server */ = {
+		00349603E847CB9097012DFD /* Prepare bundled components */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -393,14 +419,14 @@
 			);
 			inputPaths = (
 			);
-			name = "Embed Codex App Server";
+			name = "Prepare bundled components";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -euo pipefail\nDESTINATION=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Helpers/codex\"\n\"${SRCROOT}/scripts/vendor_codex.sh\" \"${DESTINATION}\"\nIDENTITY=\"${EXPANDED_CODE_SIGN_IDENTITY:--}\"\nif [ \"${CODE_SIGNING_ALLOWED:-YES}\" = \"NO\" ]; then\n  # Unsigned Debug builds do not have a parent sandbox to inherit.\n  /usr/bin/codesign --force --sign - \"${DESTINATION}\"\nelse\n  /usr/bin/codesign --force --sign \"${IDENTITY}\" \\\n    --entitlements \"${SRCROOT}/Config/Helper.entitlements\" \\\n    \"${DESTINATION}\"\nfi\n";
+			shellScript = "set -euo pipefail\nDESTINATION=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Helpers/codex\"\n\"${SRCROOT}/scripts/vendor_codex.sh\" \"${DESTINATION}\"\nLEGAL=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Legal\"\nmkdir -p \"${LEGAL}\"\ncp \"${SRCROOT}/.build/Sparkle-2.10.1/LICENSE\" \"${LEGAL}/Sparkle-LICENSE.txt\"\nIDENTITY=\"${EXPANDED_CODE_SIGN_IDENTITY:--}\"\nif [ \"${CODE_SIGNING_ALLOWED:-YES}\" = \"NO\" ] || [ \"${IDENTITY}\" = \"-\" ]; then\n  /usr/bin/codesign --force --sign - \"${DESTINATION}\"\nelse\n  /usr/bin/codesign --force --sign \"${IDENTITY}\" \\\n    --entitlements \"${SRCROOT}/Config/Helper.entitlements\" \\\n    \"${DESTINATION}\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -409,6 +435,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				31B3005BFA678DFEAD2F6273 /* CodexTokenUsage.swift in Sources */,
 				BE496B74C9C7B8FA2A850451 /* JSONValue.swift in Sources */,
 				AFECBEA47191F76713D3463E /* OfficialUpdates.swift in Sources */,
 				EFC3D0FCED3D01D210993878 /* QuotaBarPreferences.swift in Sources */,
@@ -424,8 +451,10 @@
 			files = (
 				4A27278C53638FAFA6ED0814 /* AppModel.swift in Sources */,
 				A51A25EB1ACA20A4078BD38B /* AppPreferences.swift in Sources */,
+				EC231B1AAC78048339E26CBA /* AppUpdater.swift in Sources */,
 				3DD2BD707B5A608D8584D648 /* AuxiliaryWindowControllers.swift in Sources */,
 				07F9853491F1865895F39F54 /* CodexAppServerClient.swift in Sources */,
+				AFB5F39F2255C2419A3E7584 /* CodexTokenMonitor.swift in Sources */,
 				E269CCA09F6DF745F47D95FC /* FloatingHUDView.swift in Sources */,
 				86309687C8D827CF49D1CE75 /* FloatingPanelController.swift in Sources */,
 				A6E0DAA45CCB685F59509EBC /* GlobalHotKeyController.swift in Sources */,
@@ -445,6 +474,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0CAA6B98D180F765A08EC3D0 /* CodexTokenUsageTests.swift in Sources */,
 				C30901045C91F08E1E5A280B /* OfficialUpdatesTests.swift in Sources */,
 				3FC4DCA121F8DFA8B5A8B227 /* QuotaBarPreferencesTests.swift in Sources */,
 				98F7E845AAC2EE462874977F /* RateLimitParserTests.swift in Sources */,
@@ -491,6 +521,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/QuotaBar.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".build/Sparkle-2.10.1\"",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Config/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -549,6 +583,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/QuotaBar.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".build/Sparkle-2.10.1\"",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Config/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -621,7 +659,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -636,7 +674,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -683,7 +721,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -704,7 +742,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
