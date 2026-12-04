@@ -30,9 +30,16 @@ fi
 destination_directory=$(dirname "$destination")
 mkdir -p "$destination_directory"
 
-if [ -f "$destination" ] && cmp -s "$source_binary" "$destination"; then
+if [ -f "$destination" ] && cmp -s "$source_binary" "$destination" &&
+  ! xattr -p com.apple.quarantine "$destination" >/dev/null 2>&1; then
   chmod 755 "$destination"
   exit 0
 fi
 
-install -m 755 "$source_binary" "$destination"
+# Copy the executable bytes into the build, then let the app target sign them.
+# Local download metadata on the input must not carry over to the bundled child process.
+staging=$(mktemp "$destination.XXXXXX")
+trap 'rm -f "$staging"' EXIT
+cat "$source_binary" > "$staging"
+chmod 755 "$staging"
+mv -f "$staging" "$destination"

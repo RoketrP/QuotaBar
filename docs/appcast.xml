@@ -5,13 +5,13 @@
     <link>https://roketrp.github.io/QuotaBar/</link>
     <description>Stable releases of QuotaBar for Apple silicon.</description>
     <item>
-      <title>QuotaBar 1.4.1</title>
-      <sparkle:version>6</sparkle:version>
-      <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+      <title>QuotaBar 1.4.2</title>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/RoketrP/QuotaBar/releases/tag/v1.4.1</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/RoketrP/QuotaBar/releases/download/v1.4.1/QuotaBar-v1.4.1-macOS-arm64.zip"
-                 length="84370977" type="application/zip" sparkle:edSignature="+NHJq9CfDGVE6Z0OIK+YqdpPaR0i22kDYVmhf1hBiykYm5yjkWuJ3FWzNbpoIImBrikezU9SJml/ovt8FNjgDw==" />
+      <sparkle:releaseNotesLink>https://github.com/RoketrP/QuotaBar/releases/tag/v1.4.2</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/RoketrP/QuotaBar/releases/download/v1.4.2/QuotaBar-v1.4.2-macOS-arm64.zip"
+                 length="84370974" type="application/zip" sparkle:edSignature="qjAp1ISYuHzWLKO/JsnuBjklg7Yw+DfO06PBKVP8D3Riub6h7s+STg1j/Uaag22emyGPem3D6WUzQMHanqukCA==" />
     </item>
   </channel>
 </rss>

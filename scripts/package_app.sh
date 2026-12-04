@@ -24,6 +24,10 @@ xcodebuild -project QuotaBar.xcodeproj -scheme QuotaBar -configuration "$configu
 app="$staging/Build/Products/$configuration/QuotaBar.app"
 codesign --verify --deep --strict "$app"
 test -x "$app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer"
+if xattr -p com.apple.quarantine "$app/Contents/Helpers/codex" >/dev/null 2>&1; then
+  echo "The bundled Codex executable retained local download metadata." >&2
+  exit 1
+fi
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
 filename="QuotaBar-v$version-macOS-arm64.zip"
 mkdir -p dist
